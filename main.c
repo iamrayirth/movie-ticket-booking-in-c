@@ -35,7 +35,7 @@ int startingScreen(){
     }
     else{
         printf("------ERROR!------\nUser not available, pick again\n\n");
-        if(loginAttemps < 5){
+        if(loginAttempt < 5){
             loginAttempt++;
             startingScreen();    
         }
