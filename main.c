@@ -1,8 +1,12 @@
 #include <stdio.h>
 
+// Function Declarations
 int startingScreen();
 int customerPanel();
 int adminPanel();
+
+// Global variable declarations
+int loginAttempt = 1;
 
 // ----- MAIN FUNCTION STARTS HERE ------
 int main(){
@@ -31,7 +35,15 @@ int startingScreen(){
     }
     else{
         printf("------ERROR!------\nUser not available, pick again\n\n");
-        startingScreen();
+        if(loginAttemps < 5){
+            loginAttempt++;
+            startingScreen();    
+        }
+        else{
+            printf("------MAXIMUM ATTEMPTS REACHED------\n");
+            printf("------PROGRAM TERMINATED-------");
+            return 0;
+        }
     }
 }
 // ------- STARTING SCREEN FUNCTION ENDS HERE
